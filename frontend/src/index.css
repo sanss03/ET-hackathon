@@ -2,14 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-@media print {
-  nav,
-  .no-print {
-    display: none !important;
+@layer base {
+  html {
+    @apply bg-background;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply text-text font-sans;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card rounded-xl border border-border shadow-premium;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-premium-lg hover:border-primary/20;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-slate-200 hover:bg-slate-300 text-slate-900 font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+  }
+  
+  .glass {
+    @apply backdrop-blur-md bg-white/30 border border-white/20;
+  }
+  
+  .gradient-border {
+    @apply relative bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0 p-px rounded-xl;
   }
 }
 
 @media print {
+  nav,
   .no-print {
     display: none !important;
   }

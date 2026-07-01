@@ -9,9 +9,9 @@ import RFIChat from "./pages/RFIChat.jsx";
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-100 flex flex-col">
+      <div className="min-h-screen bg-background flex flex-col">
         <Navbar />
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-6 md:p-8 lg:p-12">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/compliance" element={<Compliance />} />

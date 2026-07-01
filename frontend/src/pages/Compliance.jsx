@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Upload, CheckCircle, AlertCircle, ChevronRight } from "lucide-react";
 import api from "../api/client.js";
 import LoadingSpinner from "../components/LoadingSpinner.jsx";
 import SeverityBadge from "../components/SeverityBadge.jsx";
@@ -106,53 +108,80 @@ export default function Compliance() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto">
-      <h1 className="text-2xl font-bold text-slate-800 mb-6">
-        Specification Compliance
-      </h1>
+    <motion.div
+      className="max-w-7xl mx-auto"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-text mb-2">
+          Specification Compliance
+        </h1>
+        <p className="text-text-muted">
+          Upload specifications and vendor submittals to automatically detect compliance deviations
+        </p>
+      </div>
 
-      <div className="flex gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left panel — Upload */}
-        <div className="w-80 flex-shrink-0 space-y-4">
+        <motion.div
+          className="lg:col-span-1 space-y-4"
+          initial={{ x: -20, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.1 }}
+        >
           {/* Spec upload */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-5">
-            <h2 className="font-semibold text-slate-700 mb-3">
-              1. Specification PDF
-            </h2>
+          <motion.div
+            className="card p-6"
+            whileHover={{ y: -2 }}
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <Upload size={20} className="text-primary" />
+              <h2 className="font-semibold text-text text-sm">
+                1. Specification PDF
+              </h2>
+            </div>
             <input
               type="file"
               accept=".pdf"
               onChange={(e) => setSpecFile(e.target.files[0])}
-              className="block w-full text-sm text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200"
+              className="block w-full text-sm text-text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
             />
             {specFile && (
-              <p className="text-xs text-slate-500 mt-1 truncate">
-                {specFile.name}
+              <p className="text-xs text-text-muted mt-2 truncate">
+                ✓ {specFile.name}
               </p>
             )}
             <button
               onClick={handleSpecUpload}
               disabled={!specFile || uploadingSpec}
-              className="mt-3 w-full bg-slate-700 hover:bg-slate-800 disabled:bg-slate-300 text-white text-sm font-medium py-2 px-4 rounded-lg transition-colors"
+              className="mt-4 w-full btn-primary disabled:opacity-50 text-sm"
             >
               {uploadingSpec ? "Uploading..." : "Upload Specification"}
             </button>
-          </div>
+          </motion.div>
 
           {/* Submittal upload */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-5">
-            <h2 className="font-semibold text-slate-700 mb-3">
-              2. Vendor Submittal PDF
-            </h2>
+          <motion.div
+            className="card p-6"
+            whileHover={{ y: -2 }}
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <Upload size={20} className="text-accent" />
+              <h2 className="font-semibold text-text text-sm">
+                2. Vendor Submittal PDF
+              </h2>
+            </div>
             <input
               type="file"
               accept=".pdf"
               onChange={(e) => setSubmFile(e.target.files[0])}
-              className="block w-full text-sm text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200"
+              className="block w-full text-sm text-text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-accent/10 file:text-accent hover:file:bg-accent/20"
             />
             {submFile && (
-              <p className="text-xs text-slate-500 mt-1 truncate">
-                {submFile.name}
+              <p className="text-xs text-text-muted mt-2 truncate">
+                ✓ {submFile.name}
               </p>
             )}
             <input
@@ -160,19 +189,19 @@ export default function Compliance() {
               placeholder="Vendor name"
               value={vendorName}
               onChange={(e) => setVendorName(e.target.value)}
-              className="mt-2 w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+              className="mt-3 w-full border border-border rounded-lg px-3 py-2 text-sm text-text placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
             <input
               type="text"
               placeholder="PO number"
               value={poNumber}
               onChange={(e) => setPoNumber(e.target.value)}
-              className="mt-2 w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+              className="mt-2 w-full border border-border rounded-lg px-3 py-2 text-sm text-text placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
             <select
               value={equipmentItemId}
               onChange={(e) => setEquipmentItemId(e.target.value)}
-              className="mt-2 w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 bg-white"
+              className="mt-2 w-full border border-border rounded-lg px-3 py-2 text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/40 bg-card"
             >
               {equipmentList.length === 0 ? (
                 <option value="eq-ups-moda-001">
@@ -189,50 +218,71 @@ export default function Compliance() {
             <button
               onClick={handleSubmittalUpload}
               disabled={!submFile || uploadingSubm}
-              className="mt-3 w-full bg-slate-700 hover:bg-slate-800 disabled:bg-slate-300 text-white text-sm font-medium py-2 px-4 rounded-lg transition-colors"
+              className="mt-4 w-full btn-primary disabled:opacity-50 text-sm"
             >
               {uploadingSubm ? "Uploading..." : "Upload Submittal"}
             </button>
-          </div>
+          </motion.div>
 
           {/* Run check */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-5">
-            <h2 className="font-semibold text-slate-700 mb-2">
-              3. Run Compliance Check
-            </h2>
-            <p className="text-xs text-slate-400 mb-3">
+          <motion.div
+            className="card p-6"
+            whileHover={{ y: -2 }}
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <CheckCircle size={20} className="text-success" />
+              <h2 className="font-semibold text-text text-sm">
+                3. Run Compliance Check
+              </h2>
+            </div>
+            <p className="text-xs text-text-muted mb-4">
               Using PO:{" "}
-              <code className="bg-slate-100 px-1 rounded">{currentPoId}</code>
+              <code className="bg-slate-100 text-text px-1.5 py-0.5 rounded font-mono text-xs">{currentPoId}</code>
             </p>
             <button
               onClick={handleRunCheck}
               disabled={runningCheck}
-              className="w-full bg-teal-600 hover:bg-teal-700 disabled:bg-teal-300 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors"
+              className="w-full bg-success hover:bg-success/90 disabled:opacity-50 text-white font-semibold py-3 px-4 rounded-lg transition-colors"
             >
               {runningCheck ? "Running Agent..." : "Run Compliance Check"}
             </button>
-          </div>
+          </motion.div>
 
           {/* Status */}
           {(status || error) && (
-            <div
-              className={`rounded-lg px-4 py-3 text-sm ${error ? "bg-red-50 text-red-700 border border-red-200" : "bg-teal-50 text-teal-700 border border-teal-200"}`}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`rounded-lg px-4 py-3 text-sm font-medium ${
+                error
+                  ? "bg-danger/10 text-danger border border-danger/20"
+                  : "bg-success/10 text-success border border-success/20"
+              }`}
             >
               {error || status}
-            </div>
+            </motion.div>
           )}
-        </div>
+        </motion.div>
 
         {/* Right panel — Results */}
-        <div className="flex-1 min-w-0">
+        <motion.div
+          className="lg:col-span-2"
+          initial={{ x: 20, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.1 }}
+        >
           {runningCheck ? (
             <LoadingSpinner message="Spec Compliance Agent running — comparing requirements..." />
           ) : results ? (
-            <div className="space-y-4">
+            <div className="space-y-6">
               {/* Summary bar */}
-              <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="flex items-center gap-3">
+              <motion.div
+                className="card p-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <div className="flex items-center justify-between flex-wrap gap-4">
+                  <div className="flex items-center gap-4">
                     <SeverityBadge
                       severity={
                         results.compliance_status === "COMPLIANT"
@@ -240,187 +290,225 @@ export default function Compliance() {
                           : "CRITICAL"
                       }
                     />
-                    <span className="font-semibold text-slate-700">
-                      {results.vendor_name || "Vendor"}
-                    </span>
-                    <span className="text-slate-400 text-sm">·</span>
-                    <span className="text-slate-500 text-sm">
-                      {results.po_number}
-                    </span>
+                    <div>
+                      <p className="font-semibold text-text">
+                        {results.vendor_name || "Vendor"}
+                      </p>
+                      <p className="text-sm text-text-muted">
+                        {results.po_number}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex gap-3 text-sm">
-                    <span className="text-red-600 font-semibold">
-                      {results.summary?.critical || 0} CRITICAL
-                    </span>
-                    <span className="text-orange-500 font-semibold">
-                      {results.summary?.major || 0} MAJOR
-                    </span>
-                    <span className="text-amber-600 font-semibold">
-                      {results.summary?.minor || 0} MINOR
-                    </span>
+                  <div className="flex gap-6 text-sm">
+                    <div className="text-center">
+                      <p className="text-danger font-bold">{results.summary?.critical || 0}</p>
+                      <p className="text-xs text-text-muted">Critical</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-warning font-bold">{results.summary?.major || 0}</p>
+                      <p className="text-xs text-text-muted">Major</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-accent font-bold">{results.summary?.minor || 0}</p>
+                      <p className="text-xs text-text-muted">Minor</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Deviations table */}
               {results.deviations && results.deviations.length > 0 ? (
-                <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-                  <table className="w-full text-sm">
-                    <thead className="bg-slate-50 border-b border-slate-200">
-                      <tr>
-                        <th className="text-left px-4 py-3 font-semibold text-slate-600">
-                          Attribute
-                        </th>
-                        <th className="text-left px-4 py-3 font-semibold text-slate-600">
-                          Specified
-                        </th>
-                        <th className="text-left px-4 py-3 font-semibold text-slate-600">
-                          Submitted
-                        </th>
-                        <th className="text-left px-4 py-3 font-semibold text-slate-600">
-                          Deviation
-                        </th>
-                        <th className="text-left px-4 py-3 font-semibold text-slate-600">
-                          Severity
-                        </th>
-                        <th className="text-left px-4 py-3 font-semibold text-slate-600">
-                          NCR
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-50">
-                      {results.deviations.map((dev) => (
-                        <tr
-                          key={dev.id}
-                          onClick={() =>
-                            setSelectedNcr(dev.ncr_id ? { ...dev } : null)
-                          }
-                          className={`cursor-pointer transition-colors ${
-                            dev.severity === "CRITICAL"
-                              ? "bg-red-50 hover:bg-red-100"
-                              : dev.severity === "MAJOR"
-                                ? "bg-orange-50 hover:bg-orange-100"
-                                : "hover:bg-slate-50"
-                          }`}
-                        >
-                          <td className="px-4 py-3 font-mono text-xs text-slate-700">
-                            {dev.attribute_name?.replace(/_/g, " ")}
-                          </td>
-                          <td className="px-4 py-3 text-slate-600">
-                            {dev.specified_value}
-                          </td>
-                          <td className="px-4 py-3 text-slate-600">
-                            {dev.submitted_value}
-                          </td>
-                          <td className="px-4 py-3 text-slate-600">
-                            {dev.deviation_pct != null
-                              ? `${dev.deviation_pct.toFixed(1)}%`
-                              : "Mismatch"}
-                          </td>
-                          <td className="px-4 py-3">
-                            <SeverityBadge severity={dev.severity} />
-                          </td>
-                          <td className="px-4 py-3">
-                            {dev.ncr_id && (
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  navigate(`/ncr/${dev.ncr_id}`);
-                                }}
-                                className="text-teal-600 hover:text-teal-800 text-xs underline"
-                              >
-                                View NCR
-                              </button>
-                            )}
-                          </td>
+                <motion.div
+                  className="card overflow-hidden"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead className="bg-slate-50 border-b border-border">
+                        <tr>
+                          <th className="text-left px-6 py-4 font-semibold text-text">
+                            Attribute
+                          </th>
+                          <th className="text-left px-6 py-4 font-semibold text-text">
+                            Specified
+                          </th>
+                          <th className="text-left px-6 py-4 font-semibold text-text">
+                            Submitted
+                          </th>
+                          <th className="text-left px-6 py-4 font-semibold text-text">
+                            Deviation
+                          </th>
+                          <th className="text-left px-6 py-4 font-semibold text-text">
+                            Severity
+                          </th>
+                          <th className="text-left px-6 py-4 font-semibold text-text">
+                            Action
+                          </th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {results.deviations.map((dev, idx) => (
+                          <motion.tr
+                            key={dev.id}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.2 + idx * 0.05 }}
+                            onClick={() =>
+                              setSelectedNcr(dev.ncr_id ? { ...dev } : null)
+                            }
+                            className={`cursor-pointer transition-colors ${
+                              dev.severity === "CRITICAL"
+                                ? "bg-danger/5 hover:bg-danger/10"
+                                : dev.severity === "MAJOR"
+                                  ? "bg-warning/5 hover:bg-warning/10"
+                                  : "hover:bg-slate-50"
+                            }`}
+                          >
+                            <td className="px-6 py-4 font-mono text-xs text-text">
+                              {dev.attribute_name?.replace(/_/g, " ")}
+                            </td>
+                            <td className="px-6 py-4 text-text-muted">
+                              {dev.specified_value}
+                            </td>
+                            <td className="px-6 py-4 text-text-muted">
+                              {dev.submitted_value}
+                            </td>
+                            <td className="px-6 py-4 text-text-muted">
+                              {dev.deviation_pct != null
+                                ? `${dev.deviation_pct.toFixed(1)}%`
+                                : "Mismatch"}
+                            </td>
+                            <td className="px-6 py-4">
+                              <SeverityBadge severity={dev.severity} />
+                            </td>
+                            <td className="px-6 py-4">
+                              {dev.ncr_id && (
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    navigate(`/ncr/${dev.ncr_id}`);
+                                  }}
+                                  className="text-primary hover:text-primary-hover text-xs font-medium transition-colors"
+                                >
+                                  View NCR →
+                                </button>
+                              )}
+                            </td>
+                          </motion.tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </motion.div>
               ) : (
-                <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
-                  <p className="text-green-700 font-semibold">
-                    ✓ All requirements compliant
+                <motion.div
+                  className="card p-8 text-center bg-gradient-to-br from-success/5 to-success/0"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  <CheckCircle className="w-12 h-12 text-success/60 mx-auto mb-3" />
+                  <p className="text-success font-semibold">
+                    All requirements compliant
                   </p>
-                  <p className="text-green-600 text-sm mt-1">
+                  <p className="text-text-muted text-sm mt-1">
                     No deviations detected
                   </p>
-                </div>
+                </motion.div>
               )}
 
               {/* NCR inline panel */}
-              {selectedNcr && selectedNcr.ncr_id && (
-                <div className="bg-slate-800 text-white rounded-xl shadow-lg p-5">
-                  <div className="flex items-start justify-between mb-3">
-                    <div>
-                      <SeverityBadge severity={selectedNcr.severity} />
-                      <h3 className="font-semibold mt-2 text-lg">
-                        {selectedNcr.attribute_name
-                          ?.replace(/_/g, " ")
-                          .toUpperCase()}{" "}
-                        — Non-Conformance
-                      </h3>
+              <motion.div
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: selectedNcr && selectedNcr.ncr_id ? 1 : 0, y: selectedNcr && selectedNcr.ncr_id ? 0 : 20 }}
+                className={selectedNcr && selectedNcr.ncr_id ? "card p-6 bg-gradient-to-br from-slate-50 to-slate-100 border-2 border-primary/20" : "hidden"}
+              >
+                {selectedNcr && selectedNcr.ncr_id && (
+                  <>
+                    <div className="flex items-start justify-between mb-6">
+                      <div>
+                        <SeverityBadge severity={selectedNcr.severity} />
+                        <h3 className="font-semibold mt-3 text-lg text-text">
+                          {selectedNcr.attribute_name
+                            ?.replace(/_/g, " ")
+                            .toUpperCase()}{" "}
+                          Non-Conformance
+                        </h3>
+                      </div>
+                      <button
+                        onClick={() => setSelectedNcr(null)}
+                        className="text-text-muted hover:text-text text-2xl transition-colors"
+                      >
+                        ×
+                      </button>
                     </div>
+
+                    <div className="grid grid-cols-2 gap-4 text-sm mb-6">
+                      <div className="p-4 bg-card rounded-lg border border-success/20">
+                        <p className="text-text-muted text-xs font-medium">Specified</p>
+                        <p className="font-semibold text-success mt-1">
+                          {selectedNcr.specified_value}
+                        </p>
+                      </div>
+                      <div className="p-4 bg-card rounded-lg border border-danger/20">
+                        <p className="text-text-muted text-xs font-medium">Submitted</p>
+                        <p className="font-semibold text-danger mt-1">
+                          {selectedNcr.submitted_value}
+                        </p>
+                      </div>
+                      <div className="p-4 bg-card rounded-lg border border-border">
+                        <p className="text-text-muted text-xs font-medium">Clause</p>
+                        <p className="font-mono text-text mt-1">{selectedNcr.clause_number}</p>
+                      </div>
+                      <div className="p-4 bg-card rounded-lg border border-border">
+                        <p className="text-text-muted text-xs font-medium">Conformance</p>
+                        <p className="font-semibold text-primary mt-1">
+                          {(selectedNcr.w_conform * 100).toFixed(0)}%
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="bg-card rounded-lg border border-border p-4 mb-4">
+                      <p className="text-sm text-text">
+                        {selectedNcr.justification}
+                      </p>
+                    </div>
+
+                    <div className="bg-primary/5 rounded-lg border border-primary/20 p-4 mb-6">
+                      <p className="text-text-muted text-xs font-semibold mb-2">Recommended Action</p>
+                      <p className="text-text text-sm">
+                        {selectedNcr.recommended_action}
+                      </p>
+                    </div>
+
                     <button
-                      onClick={() => setSelectedNcr(null)}
-                      className="text-slate-400 hover:text-white text-xl"
+                      onClick={() => navigate(`/ncr/${selectedNcr.ncr_id}`)}
+                      className="w-full btn-primary inline-flex items-center justify-center gap-2"
                     >
-                      ×
+                      View Full NCR
+                      <ChevronRight size={18} />
                     </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 text-sm mb-4">
-                    <div>
-                      <span className="text-slate-400">Specified:</span>
-                      <span className="ml-2 font-semibold text-green-400">
-                        {selectedNcr.specified_value}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400">Submitted:</span>
-                      <span className="ml-2 font-semibold text-red-400">
-                        {selectedNcr.submitted_value}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400">Clause:</span>
-                      <span className="ml-2">{selectedNcr.clause_number}</span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400">W_conform:</span>
-                      <span className="ml-2">
-                        {(selectedNcr.w_conform * 100).toFixed(0)}%
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-sm text-slate-300 mb-3">
-                    {selectedNcr.justification}
-                  </div>
-                  <div className="bg-slate-700 rounded p-3 text-sm">
-                    <span className="text-slate-400 font-semibold">
-                      Recommended Action:{" "}
-                    </span>
-                    {selectedNcr.recommended_action}
-                  </div>
-                  <button
-                    onClick={() => navigate(`/ncr/${selectedNcr.ncr_id}`)}
-                    className="mt-3 text-teal-400 hover:text-teal-200 text-sm underline"
-                  >
-                    View Full NCR →
-                  </button>
-                </div>
-              )}
+                  </>
+                )}
+              </motion.div>
             </div>
           ) : (
-            <div className="bg-white rounded-xl shadow-sm border border-slate-100 h-64">
+            <motion.div
+              className="card h-64 flex items-center justify-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
               <EmptyState
                 title="No compliance results yet"
                 description="Upload a specification and vendor submittal, then click Run Compliance Check"
               />
-            </div>
+            </motion.div>
           )}
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
