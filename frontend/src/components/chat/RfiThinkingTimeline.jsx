@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { BrainCircuit } from "lucide-react";
 
+
+
 const STAGES = [
   "Searching Project Specifications...",
   "Checking Historical RFIs...",
